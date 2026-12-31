@@ -1,17 +1,10 @@
-
-
-
-const REGISTRY_URL ="https://registry.modelcontextprotocol.io/v0.1/servers";
-
+const REGISTRY_URL = "https://registry.modelcontextprotocol.io/v0.1/servers";
 
 
 
 
 export async function searchMCP(keyword: string) {
-
   const url = new URL(REGISTRY_URL);
-
-  
 
   url.searchParams.set("search", keyword);
   url.searchParams.set("limit", "20");
@@ -29,12 +22,12 @@ export async function searchMCP(keyword: string) {
   return data.servers;
 }
 
+export async function searchMultipleMCP(keywords: string[]) {
+  const results = await Promise.all(
+    keywords.map((keyword) => searchMCP(keyword)),
+  );
 
+  const servers = results.flat();
 
-
-
-
-
-
-
-
+  return [...new Map(servers.map((item) => [item.server.name, item])).values()];
+}

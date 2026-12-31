@@ -48,3 +48,4 @@ mcp.local.json
 # Private keys and certificates
 *.pem
 *.key
+
